@@ -78,9 +78,9 @@ theorem family_number {m n : Nat} (hm : 1≤m) (hn : 2≤n) (t : Nat) (ht : 1≤
 def IsHardestTarget (m n t : Nat) (r : Vertex m n) : Prop :=
   TargetNumberIs familyAdj familySize r t (proposedValue m n t)
 
-/-- The manuscript's H_t^rho(G): a set of vertices, represented by its
+/-- The manuscript's H_t(G): a set of vertices, represented by its
 membership predicate. Only positive demands are used in the paper. -/
-abbrev Hρ (m n t : Nat) : Vertex m n → Prop := IsHardestTarget m n t
+abbrev H (m n t : Nat) : Vertex m n → Prop := IsHardestTarget m n t
 
 theorem hardest_iff_value {m n : Nat} (hm : 1≤m) (hn : 2≤n) (t : Nat) (ht : 1≤t)
     (r : Vertex m n) :

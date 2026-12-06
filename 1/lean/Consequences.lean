@@ -26,12 +26,12 @@ theorem hardest_by_excess {m n : Nat} (hm : 1≤m) (hn : 2≤n) (t : Nat) (ht : 
     by_cases hic : i.val<m <;> simp [targetValue,hic,inVI,proposedValue]
     all_goals omega
 
-/-- Proposition 4.1, in the paper's order and H_t^rho notation. -/
+/-- Proposition 4.1, in the paper's order and H_t notation. -/
 theorem hardest_target_regimes {m n : Nat} (hm : 1≤m) (hn : 6≤n)
     (hk : 3*(n/2)+2≤m+n) (t : Nat) (ht : 1≤t) (r : Vertex m n) :
-    (n<4*t → (Hρ m n t r ↔ r=.w)) ∧
-    ((4*t≤n ∧ n≤4*t+1) → (Hρ m n t r ↔ r=.w ∨ inVI r)) ∧
-    (4*t+1<n → (Hρ m n t r ↔ inVI r)) := by
+    (n<4*t → (H m n t r ↔ r=.w)) ∧
+    ((4*t≤n ∧ n≤4*t+1) → (H m n t r ↔ r=.w ∨ inVI r)) ∧
+    (4*t+1<n → (H m n t r ↔ inVI r)) := by
   have hW : 1<min (2*t) ((m+n+1)/3) := by omega
   have hV : 1<min (4*t) (n/2) := by omega
   have h := hardest_by_excess hm (by omega) t ht hW hV r
@@ -68,18 +68,29 @@ theorem GraphNumberIs.unique {α : Type} [DecidableEq α]
     · exact False.elim (hR.2 S h' hS.1)
     · omega
 
-/-- The five claimed numbers are certified as actual graph rubbling numbers. -/
+/-- The six plotted values in Figure 5.1. -/
 theorem graph_example_values :
     GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 1 8 ∧
     GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 2 15 ∧
     GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 3 19 ∧
     GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 4 24 ∧
-    GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 5 28 := by
+    GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 5 28 ∧
+    GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize 6 32 := by
   exact ⟨family_number (by decide) (by decide) 1 (by decide),
     family_number (by decide) (by decide) 2 (by decide),
     family_number (by decide) (by decide) 3 (by decide),
     family_number (by decide) (by decide) 4 (by decide),
-    family_number (by decide) (by decide) 5 (by decide)⟩
+    family_number (by decide) (by decide) 5 (by decide),
+    family_number (by decide) (by decide) 6 (by decide)⟩
+
+/-- The formula for t at least four in the caption of Figure 5.1. -/
+theorem graph_example_linear (t : Nat) (ht : 4≤t) :
+    GraphNumberIs (familyAdj (m:=9) (n:=14)) familySize t (4*t+8) := by
+  have h := family_number (m:=9) (n:=14) (by decide) (by decide) t (by omega)
+  have he : proposedValue 9 14 t=4*t+8 := by
+    unfold proposedValue
+    omega
+  rwa [he] at h
 
 /-- Any sequence of the graph's rubbling numbers violates both midpoint inequalities. -/
 theorem graph_nonconvex_nonconcave (ρ : Nat→Nat)
@@ -105,8 +116,8 @@ theorem graph_5_6 (t : Nat) (ht : 1≤t) :
 
 /-- Example 5.1: the exact hardest-target sets for every positive demand. -/
 theorem graph_5_6_targets (r : Vertex 5 6) :
-    (Hρ 5 6 1 r ↔ inVI r) ∧
-    (∀ t, 2≤t → (Hρ 5 6 t r ↔ r=.w)) := by
+    (H 5 6 1 r ↔ inVI r) ∧
+    (∀ t, 2≤t → (H 5 6 t r ↔ r=.w)) := by
   constructor
   · have h := hardest_target_regimes (m:=5) (n:=6)
       (by decide) (by decide) (by decide) 1 (by decide) r
@@ -116,9 +127,9 @@ theorem graph_5_6_targets (r : Vertex 5 6) :
       (by decide) (by decide) (by decide) t (by omega) r
     exact h.1 (by omega)
 
-/-- Example 5.1: the intersection of H_t^rho(G(5,6)) over positive t is empty. -/
+/-- Example 5.1: the intersection of H_t(G(5,6)) over positive t is empty. -/
 theorem graph_5_6_no_common_target :
-    ¬ ∃ r : Vertex 5 6, ∀ t, 1≤t → Hρ 5 6 t r := by
+    ¬ ∃ r : Vertex 5 6, ∀ t, 1≤t → H 5 6 t r := by
   intro ⟨r,hr⟩
   obtain ⟨hfirst,hlater⟩ := graph_5_6_targets r
   have hVI := hfirst.mp (hr 1 (by decide))
@@ -128,7 +139,7 @@ theorem graph_5_6_no_common_target :
 
 /-- The hardest-target comparison stated in Example 5.3. -/
 theorem graph_example_targets (r : Vertex 9 14) :
-    (Hρ 9 14 3 r ↔ inVI r) ∧ (Hρ 9 14 4 r ↔ r=.w) := by
+    (H 9 14 3 r ↔ inVI r) ∧ (H 9 14 4 r ↔ r=.w) := by
   have h3 := hardest_target_regimes (m:=9) (n:=14)
     (by decide) (by decide) (by decide) 3 (by decide) r
   have h4 := hardest_target_regimes (m:=9) (n:=14)
@@ -138,8 +149,8 @@ theorem graph_example_targets (r : Vertex 9 14) :
 /-- Example 5.2: a strict change after any prescribed positive h. -/
 theorem arbitrarily_late_switch (h : Nat) (hh : 1≤h) (t : Nat) (ht : 1≤t)
     (r : Vertex (2*h+3) (4*h+2)) :
-    (t≤h → (Hρ (2*h+3) (4*h+2) t r ↔ inVI r)) ∧
-    (h+1≤t → (Hρ (2*h+3) (4*h+2) t r ↔ r=.w)) := by
+    (t≤h → (H (2*h+3) (4*h+2) t r ↔ inVI r)) ∧
+    (h+1≤t → (H (2*h+3) (4*h+2) t r ↔ r=.w)) := by
   have hn : 6≤4*h+2 := by omega
   have hk : 3*((4*h+2)/2)+2≤(2*h+3)+(4*h+2) := by omega
   obtain ⟨hpost,_,hpre⟩ := hardest_target_regimes (by omega) hn hk t ht r
@@ -148,6 +159,7 @@ theorem arbitrarily_late_switch (h : Nat) (hh : 1≤h) (t : Nat) (ht : 1≤t)
 end RubblingFamily
 #print axioms RubblingFamily.hardest_target_regimes
 #print axioms RubblingFamily.graph_example_values
+#print axioms RubblingFamily.graph_example_linear
 #print axioms RubblingFamily.graph_nonconvex_nonconcave
 #print axioms RubblingFamily.arbitrarily_late_switch
 #print axioms RubblingFamily.graph_5_6_targets
