@@ -17,7 +17,7 @@ python3 lean/check.py
 ```
 
 The checker rebuilds all 22 modules, treats warnings as errors, and audits the
-49 printed axiom-dependency lists. A successful run ends with `PASS` and writes
+50 printed axiom-dependency lists. A successful run ends with `PASS` and writes
 `lean/.build/verification.log`. The only permitted proof axioms are Lean's standard `propext`,
 `Classical.choice`, and `Quot.sound`.
 
@@ -37,7 +37,7 @@ The hardest-target regime theorem additionally assumes `n >= 6` and
 | Proposition 4.1: hardest-target regimes | [Consequences.lean](lean/Consequences.lean) | `hardest_target_regimes` |
 | Example 5.1: hardest targets and empty intersection | [Consequences.lean](lean/Consequences.lean) | `graph_5_6_targets`, `graph_5_6_no_common_target` |
 | Example 5.2: arbitrarily late target changes | [Consequences.lean](lean/Consequences.lean) | `arbitrarily_late_switch` |
-| Example 5.3: first five values and nonconvexity/nonconcavity | [Consequences.lean](lean/Consequences.lean) | `graph_example_values`, `graph_nonconvex_nonconcave`, `graph_example_targets` |
+| Example 5.3 and Figure 5.1: six values, linear tail, and nonconvexity/nonconcavity | [Consequences.lean](lean/Consequences.lean) | `graph_example_values`, `graph_example_linear`, `graph_nonconvex_nonconcave`, `graph_example_targets` |
 
 [Rubbling.lean](lean/Rubbling.lean) defines the graph, distributions, legal moves,
 reachability, and exact target thresholds. The graph-wide threshold and the
@@ -46,8 +46,8 @@ connection between its target values and hardest targets are in
 weight, and arithmetic lemmas used by the main results. Some helper lemmas
 hold over broader parameter ranges; the public formulas use the paper's range.
 
-`Hρ m n t r` represents membership in the paper's set of hardest rubbling
-targets. The intersection in Example 5.1 ranges over positive `t`.
+`H m n t r` represents membership in the paper's hardest rubbling target set
+`H_t(G)`. The intersection in Example 5.1 ranges over positive `t`.
 
 The graph uses indices `0, ..., m+n-1`: the first `m` indices correspond to
 `U_C` and `V_C`, and the remaining `n` to `U_I` and `V_I`. Relabeling these
